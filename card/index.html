@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leandro Herrera · LH Barbershop</title>
+  <meta name="description" content="Contact card of Leandro Herrera, barber at LH Barbershop, Paraparaumu Beach, Kāpiti Coast. Book on Fresha, save the contact, follow on Instagram.">
+  <meta property="og:title" content="Leandro Herrera · LH Barbershop">
+  <meta property="og:image" content="../assets/fotos/tarjeta-retrato.webp">
+  <meta name="theme-color" content="#1D1712">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700&family=Hanken+Grotesk:wght@300;400;700&family=Petemoss&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo.css">
+  <script>try{var l=localStorage.getItem("lh-idioma");if(l?l==="es":/^es\b/i.test(navigator.language||""))document.documentElement.classList.add("es")}catch(e){}</script>
+  <style>
+    body { min-height: 100svh; background: var(--fundo); position: relative; isolation: isolate; }
+    body::before { content: ""; position: fixed; inset: -40px; z-index: -1; background: url("../assets/fotos/tarjeta-fondo.webp") center / cover no-repeat var(--fundo); filter: blur(28px) brightness(.6); }
+    .t-fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(29 23 18 / .05), rgb(29 23 18 / .2)), url("../assets/fotos/tarjeta-fondo.webp") center / 100% 100% no-repeat; }
+    .tarjeta { position: relative; z-index: 0; }
+    .tarjeta { width: min(460px, 100%); margin: 0 auto; padding: 22px 16px 60px; display: grid; gap: 22px; }
+    .t-top { display: flex; align-items: center; justify-content: space-between; }
+    .t-top img { width: 46px; height: auto; }
+    .t-top .idioma { position: static; }
+    .t-foto { position: relative; border-radius: var(--raio); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px rgb(0 0 0 / .5); border: 1px solid var(--linha); }
+    .t-foto img { width: 100%; height: 100%; object-fit: cover; animation: respira 16s ease-in-out infinite alternate; transform-origin: 50% 30%; }
+    .t-foto::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(29 23 18 / .92)); }
+    .t-nombre { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 18px; }
+    .t-nombre h1 { margin: 0; font-size: clamp(34px, 9vw, 44px); }
+    .t-nombre p { margin: 6px 0 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
+    .t-nota { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-suave); }
+    .t-nota b { color: var(--acento); letter-spacing: .2em; font-weight: 400; }
+    .t-acciones { display: grid; gap: 10px; }
+    .t-acciones .botao { width: 100%; justify-content: center; }
+    .t-fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; } .t-fila > * { flex: 1 1 calc(33.333% - 10px); max-width: calc(33.333% - 7px); }
+    .t-chip { display: grid; justify-items: center; gap: 6px; padding: 14px 6px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--painel); color: var(--texto); font: 700 11px/1.2 var(--fonte-texto); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: border-color .3s, background .3s; }
+    .t-chip:hover { border-color: var(--texto); background: rgb(250 248 241 / .06); }
+    .t-chip svg { width: 22px; height: 22px; }
+    .t-titulo { margin: 14px 0 0; text-align: center; }
+    .t-resenas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+    .t-resenas .resena { width: 82%; scroll-snap-align: center; padding: 24px; }
+    .t-cortes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .t-cortes img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+    .t-pie { text-align: center; font-size: 13px; color: var(--texto-suave); margin: 10px 0 0; }
+    .t-pie a { color: var(--texto); }
+    .qr { border: 0; padding: 28px; border-radius: var(--raio); background: var(--texto); color: var(--fundo); text-align: center; }
+    .qr::backdrop { background: rgb(15 12 9 / .9); }
+    .qr #codigo { display: grid; place-items: center; margin: 0 auto 14px; }
+    .qr p { margin: 0 0 14px; font: 400 26px/1 var(--fonte-etiqueta); }
+    .qr button { font: 400 18px/1 var(--fonte-botao); letter-spacing: .08em; padding: 10px 22px; border: 1px solid var(--fundo); background: transparent; border-radius: var(--raio); }
+    .aviso { position: fixed; left: 50%; bottom: 24px; translate: -50% 20px; opacity: 0; padding: 10px 18px; border-radius: 99px; background: var(--texto); color: var(--fundo); font-size: 14px; font-weight: 700; transition: .4s var(--ease); pointer-events: none; z-index: 100; }
+    .aviso.ver { opacity: 1; translate: -50% 0; }
+  </style>
+</head>
+<body>
+<div class="t-fondo" aria-hidden="true"></div>
+<main class="tarjeta">
+  <div class="t-top">
+    <a href="../" aria-label="LH Barbershop website"><img src="../assets/logo.png" alt="LH" width="53" height="44"></a>
+    <button type="button" class="idioma" aria-label="Español / English"><span class="en">ES</span><span class="es">EN</span></button>
+  </div>
+
+  <div class="t-foto">
+    <img src="../assets/fotos/tarjeta-retrato.webp" alt="Leandro Herrera" width="880" height="1100">
+    <div class="t-nombre">
+      <h1>Leandro Herrera</h1>
+      <p><span class="en">Barber · LH Barbershop</span><span class="es">Barbero · LH Barbershop</span><br>Paraparaumu Beach · Kāpiti Coast</p>
+    </div>
+  </div>
+
+  <p class="t-nota"><b>★★★★★</b> <span class="en">5.0 on Fresha · 265 reviews</span><span class="es">5.0 en Fresha · 265 reseñas</span></p>
+
+  <div class="t-acciones">
+    <a class="botao" href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener"><span class="en">Book with Fresha</span><span class="es">Reservá con Fresha</span></a>
+    <a class="botao botao--linha" href="leandro-herrera.vcf" download><span class="en">Save Leandro's contact</span><span class="es">Guardar el contacto de Leandro</span></a>
+  </div>
+
+  <div class="t-fila">
+    <a class="t-chip" href="https://www.instagram.com/lh_barbershop_pro/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram</a>
+    <a class="t-chip" href="https://www.google.com/maps/search/?api=1&amp;query=105+Seaview+Road+Paraparaumu+Beach+5032" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="en">Directions</span><span class="es">Cómo llegar</span></a>
+    <button type="button" class="t-chip" data-compartir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="en">Share</span><span class="es">Compartir</span></button>
+    <button type="button" class="t-chip" data-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/></svg><span class="en">QR code</span><span class="es">Código QR</span></button>
+    <a class="t-chip" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="en">Website</span><span class="es">Sitio web</span></a>
+  </div>
+
+  <h2 class="t-titulo"><span class="en">What they say</span><span class="es">Lo que dicen</span></h2>
+  <div class="t-resenas">
+    <figure class="resena"><blockquote>“Leandro is a great barber, takes his time and is committed to doing a great job, quality over quantity.”</blockquote><figcaption>Elliot W.</figcaption></figure>
+    <figure class="resena"><blockquote>“Attention to detail is sublime and knows how to cut for any head shape.”</blockquote><figcaption>Kian D.</figcaption></figure>
+    <figure class="resena"><blockquote>“Good vibe. Attention to detail. Got the cut I asked for. Very professional.”</blockquote><figcaption>Michael H.</figcaption></figure>
+    <figure class="resena"><blockquote>“A master of his craft. Great fade. Will be back regularly.”</blockquote><figcaption>Zack S.</figcaption></figure>
+    <figure class="resena"><blockquote>“Thank you! First time in 2 years my son has come home and not complained about his haircut. Loves it!”</blockquote><figcaption>Louise T.</figcaption></figure>
+  </div>
+
+  <h2 class="t-titulo"><span class="en">Recent cuts</span><span class="es">Cortes recientes</span></h2>
+  <div class="t-cortes">
+    <img src="../assets/fotos/corte-01.webp" alt="Curly top with a taper" loading="lazy">
+    <img src="../assets/fotos/corte-02.webp" alt="Skin fade with a full beard" loading="lazy">
+    <img src="../assets/fotos/corte-05.webp" alt="High top with a sharp line-up" loading="lazy">
+    <img src="../assets/fotos/corte-06.webp" alt="Textured quiff with a low fade" loading="lazy">
+    <img src="../assets/fotos/corte-09.webp" alt="Textured mullet" loading="lazy">
+    <img src="../assets/fotos/corte-10.webp" alt="Side part with beard" loading="lazy">
+    <img src="../assets/fotos/corte-11.webp" alt="Blond mullet with beard" loading="lazy">
+    <img src="../assets/fotos/corte-12.webp" alt="Curly top with a mid fade" loading="lazy">
+  </div>
+
+  <p class="t-pie">105 Seaview Road, Paraparaumu Beach 5032<br><span class="en">By appointment only</span><span class="es">Solo con cita</span></p>
+</main>
+
+<dialog class="qr" aria-label="QR code">
+  <div id="codigo"></div>
+  <p><span class="en">Scan to connect</span><span class="es">Escaneá para conectar</span></p>
+  <button type="button" data-cerrar><span class="en">Close</span><span class="es">Cerrar</span></button>
+</dialog>
+<div class="aviso" role="status"><span class="en">Link copied</span><span class="es">Link copiado</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const raiz = document.documentElement;
+  const poner = (es) => { raiz.classList.toggle("es", es); raiz.lang = es ? "es" : "en"; try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {} };
+  let g = null; try { g = localStorage.getItem("lh-idioma"); } catch (e) {}
+  poner(g ? g === "es" : /^es\b/i.test(navigator.language || ""));
+  document.querySelector(".idioma").addEventListener("click", () => poner(!raiz.classList.contains("es")));
+
+  const url = location.href.split("#")[0];
+  const aviso = document.querySelector(".aviso");
+  document.querySelector("[data-compartir]").addEventListener("click", async () => {
+    if (navigator.share) { try { await navigator.share({ title: "Leandro Herrera · LH Barbershop", url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); aviso.classList.add("ver"); setTimeout(() => aviso.classList.remove("ver"), 1800); } catch (e) { prompt("Link:", url); }
+  });
+
+  const qr = document.querySelector(".qr");
+  let hecho = false;
+  document.querySelector("[data-qr]").addEventListener("click", () => {
+    if (!hecho && window.QRCode) { new QRCode(document.getElementById("codigo"), { text: url, width: 220, height: 220, colorDark: "#1D1712", colorLight: "#FAF8F1" }); hecho = true; }
+    qr.showModal();
+  });
+  qr.addEventListener("click", (e) => { if (e.target === qr || e.target.closest("[data-cerrar]")) qr.close(); });
+})();
+</script>
+</body>
+</html>

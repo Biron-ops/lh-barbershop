@@ -1,0 +1,15 @@
+﻿BEGIN:VCARD
+VERSION:3.0
+N:Herrera;Leandro;;;
+FN:Leandro Herrera
+ORG:LH Barbershop
+TITLE:Barber
+ADR;TYPE=WORK:;;105 Seaview Road;Paraparaumu Beach;Kapiti Coast;5032;New Zealand
+NOTE:Barber at LH Barbershop. By appointment only. English / Español.
+item1.URL:https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh
+item1.X-ABLabel:Book on Fresha
+item2.URL:https://www.instagram.com/lh_barbershop_pro/
+item2.X-ABLabel:Instagram
+item3.URL:https://www.google.com/maps/search/?api=1&query=105+Seaview+Road+Paraparaumu+Beach+5032
+item3.X-ABLabel:Google Maps
+END:VCARD
