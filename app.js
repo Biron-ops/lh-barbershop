@@ -4,7 +4,7 @@
   const celular = matchMedia("(max-width: 760px)").matches;
 
 
-  /* ── Rolagem que toca o vídeo ─────────────────────────────────────────── */
+  /* ── Apertura: el video del sillón corre solo (no depende del scroll) ──── */
   const cine = document.querySelector(".cine");
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas && S.frames && S.frames.total) {
@@ -14,7 +14,7 @@
     const src = (i) => padrao.replace("{n}", String(i + 1).padStart(4, "0"));
     const quadros = new Array(total);
     const momentos = [...cine.querySelectorAll(".momento")];
-    let alvo = 0, atual = 0, desenhado = -1;
+    let atual = 0, desenhado = -1;
 
     const carregar = (i) => {
       if (quadros[i]) return quadros[i];
@@ -27,13 +27,9 @@
 
     // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
     carregar(0);
-    if (!reduzir) {
-      const fila = [];
-      for (const passo of [8, 4, 2, 1]) for (let i = 0; i < total; i += passo) if (!fila.includes(i)) fila.push(i);
-      let k = 0;
-      const lote = () => { for (let n = 0; n < 6 && k < fila.length; n++) carregar(fila[k++]); if (k < fila.length) setTimeout(lote, 40); };
-      lote();
-    }
+    let k = 1;
+    const lote = () => { for (let n = 0; n < 8 && k < total; n++) carregar(k++); if (k < total) setTimeout(lote, 30); };
+    lote();
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
     const maisProximo = (i) => {
@@ -63,34 +59,33 @@
       desenhado = j;
     }
 
-    const progresso = () => {
-      const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
-      return Math.min(1, Math.max(0, -r.top / (curso || 1)));
-    };
-
     const atualizarMomentos = (p) => {
       for (const m of momentos) {
         const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
         m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
       }
-      cine.classList.toggle("andou", p > 0.02);
       cine.style.setProperty("--velo", Math.max(0, 1 - p / 0.3).toFixed(3)); // oscurece detrás del logo grande
     };
 
-    const quadro = () => {
-      alvo = progresso() * (total - 1);
-      atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
-      if (Math.abs(alvo - atual) < 0.05) atual = alvo;
+    // Línea de tiempo: 1,5 s con el logo quieto, 8 s de video, los textos aparecen en el camino
+    const DURACION = 10000, ESPERA = 1500, FILME = 8000;
+    let t0 = null;
+    const quadro = (agora) => {
+      if (t0 === null) {
+        if (!pronto(0) || (!pronto(40) && performance.now() < 4000)) { requestAnimationFrame(quadro); return; }
+        t0 = agora;
+      }
+      const t = agora - t0;
+      atual = Math.min(1, Math.max(0, (t - ESPERA) / FILME)) * (total - 1);
       desenhar(Math.round(atual));
-      atualizarMomentos(atual / (total - 1));
-      requestAnimationFrame(quadro);
+      atualizarMomentos(Math.min(1, t / DURACION));
+      if (t < DURACION) requestAnimationFrame(quadro);
+      else cine.classList.add("fin");
     };
 
     addEventListener("resize", ajustar);
     ajustar();
-    if (reduzir) atualizarMomentos(0);
-    else requestAnimationFrame(quadro);
+    requestAnimationFrame(quadro);
   }
 
   /* ── Parallax leve nas artes ──────────────────────────────────────────── */
@@ -110,6 +105,14 @@
 
   /* ── Topo, revelar e ano ──────────────────────────────────────────────── */
   const topo = document.querySelector(".topo");
+  const abrir = document.querySelector(".menu-abrir");
+  if (topo && abrir) {
+    const cerrar = () => { topo.classList.remove("abierto"); abrir.setAttribute("aria-expanded", "false"); };
+    abrir.addEventListener("click", () => abrir.setAttribute("aria-expanded", String(topo.classList.toggle("abierto"))));
+    topo.querySelectorAll(".menu-links a").forEach((a) => a.addEventListener("click", cerrar));
+    document.addEventListener("click", (e) => { if (!topo.contains(e.target)) cerrar(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+  }
   const whats = document.querySelector(".whats");
   let formNaTela = false; // o botão flutuante se recolhe para não cobrir o "Enviar"
   const aoRolar = () => {

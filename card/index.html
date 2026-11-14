@@ -38,8 +38,9 @@
     .t-chip:hover { border-color: var(--texto); background: rgb(250 248 241 / .06); }
     .t-chip svg { width: 22px; height: 22px; }
     .t-titulo { margin: 14px 0 0; text-align: center; }
-    .t-resenas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-    .t-resenas .resena { width: 82%; scroll-snap-align: center; padding: 24px; }
+    .t-resenas.carrusel { width: 100%; }
+    .t-resenas .carrusel-pista { gap: 12px; animation-duration: 40s; }
+    .t-resenas .resena { width: 270px; padding: 24px; }
     .t-cortes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .t-cortes img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
     .t-pie { text-align: center; font-size: 13px; color: var(--texto-suave); margin: 10px 0 0; }
@@ -73,6 +74,7 @@
 
   <div class="t-acciones">
     <a class="botao" href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener"><span class="en">Book with Fresha</span><span class="es">Reservá con Fresha</span></a>
+    <a class="botao botao--linha" href="../"><span class="en">Visit the website</span><span class="es">Ver la página web</span></a>
     <a class="botao botao--linha" href="leandro-herrera.vcf" download><span class="en">Save Leandro's contact</span><span class="es">Guardar el contacto de Leandro</span></a>
   </div>
 
@@ -85,13 +87,14 @@
   </div>
 
   <h2 class="t-titulo"><span class="en">What they say</span><span class="es">Lo que dicen</span></h2>
-  <div class="t-resenas">
+  <div class="t-resenas carrusel" aria-label="Client reviews"><div class="carrusel-pista">
     <figure class="resena"><blockquote>“Leandro is a great barber, takes his time and is committed to doing a great job, quality over quantity.”</blockquote><figcaption>Elliot W.</figcaption></figure>
     <figure class="resena"><blockquote>“Attention to detail is sublime and knows how to cut for any head shape.”</blockquote><figcaption>Kian D.</figcaption></figure>
     <figure class="resena"><blockquote>“Good vibe. Attention to detail. Got the cut I asked for. Very professional.”</blockquote><figcaption>Michael H.</figcaption></figure>
     <figure class="resena"><blockquote>“A master of his craft. Great fade. Will be back regularly.”</blockquote><figcaption>Zack S.</figcaption></figure>
     <figure class="resena"><blockquote>“Thank you! First time in 2 years my son has come home and not complained about his haircut. Loves it!”</blockquote><figcaption>Louise T.</figcaption></figure>
-  </div>
+  </div></div>
+  <a class="botao botao--linha" href="https://www.google.com/maps/search/?api=1&amp;query=LH+Barbershop+105+Seaview+Road+Paraparaumu+Beach" target="_blank" rel="noopener"><span class="en">Leave a review</span><span class="es">Dejá tu reseña</span></a>
 
   <h2 class="t-titulo"><span class="en">Recent cuts</span><span class="es">Cortes recientes</span></h2>
   <div class="t-cortes">
@@ -123,6 +126,8 @@
   let g = null; try { g = localStorage.getItem("lh-idioma"); } catch (e) {}
   poner(g ? g === "es" : /^es\b/i.test(navigator.language || ""));
   document.querySelector(".idioma").addEventListener("click", () => poner(!raiz.classList.contains("es")));
+
+  document.querySelectorAll(".carrusel-pista").forEach((p) => [...p.children].forEach((el) => { const c = el.cloneNode(true); c.setAttribute("aria-hidden", "true"); p.appendChild(c); }));
 
   const url = location.href.split("#")[0];
   const aviso = document.querySelector(".aviso");

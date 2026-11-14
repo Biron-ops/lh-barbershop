@@ -25,11 +25,14 @@
     <span class="marca-texto">Barbershop</span>
   </a>
   <nav class="menu" aria-label="Sections">
-    <a href="#barbero"><span class="en">The barber</span><span class="es">El barbero</span></a>
-    <a href="#proceso"><span class="en">Process</span><span class="es">Proceso</span></a>
-    <a href="#precios"><span class="en">Prices</span><span class="es">Precios</span></a>
-    <a href="#trabajo"><span class="en">Work</span><span class="es">Trabajos</span></a>
-    <a href="#visita"><span class="en">Visit</span><span class="es">Visita</span></a>
+    <button type="button" class="menu-abrir" aria-expanded="false" aria-controls="menu-links"><i aria-hidden="true"></i><span class="en">Menu</span><span class="es">Menú</span></button>
+    <div class="menu-links" id="menu-links">
+      <a href="#trabajo"><span class="en">Work</span><span class="es">Trabajos</span></a>
+      <a href="#barbero"><span class="en">The barber</span><span class="es">El barbero</span></a>
+      <a href="#proceso"><span class="en">Process</span><span class="es">Proceso</span></a>
+      <a href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener"><span class="en">Prices</span><span class="es">Precios</span></a>
+      <a href="#visita"><span class="en">Visit</span><span class="es">Visita</span></a>
+    </div>
     <button type="button" class="idioma" aria-label="Español / English"><span class="en">ES</span><span class="es">EN</span></button>
     <a href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener" class="menu-cta"><span class="en">Book a cut</span><span class="es">Reservar</span></a>
   </nav>
@@ -37,8 +40,8 @@
 
 <main>
 
-  <!-- APERTURA: el video del sillón avanza con el scroll -->
-  <section id="inicio" class="cine" style="--altura: 460vh">
+  <!-- APERTURA: el video del sillón avanza solo -->
+  <section id="inicio" class="cine" style="--altura: 100svh">
     <div class="cine-palco">
       <canvas class="cine-canvas" aria-hidden="true"></canvas>
       <div class="cine-vinheta"></div>
@@ -68,21 +71,45 @@
     </div>
   </section>
 
+  <!-- 01 GALERÍA de cortes reales -->
+  <section id="trabajo" class="secao secao--larga">
+    <div class="cabecera revelar">
+      <span class="rotulo">01 <em class="etiqueta"><span class="en">The work</span><span class="es">El trabajo</span></em></span>
+      <h2><span class="en">Clients, in the chair.</span><span class="es">Clientes, en el sillón.</span></h2>
+      <p><span class="en">Recent cuts from the studio. Screenshot the one you want and send it to Leandro on Instagram.</span><span class="es">Cortes recientes del estudio. Sacale captura al que quieras y mandáselo a Leandro por Instagram.</span></p>
+    </div>
+    <div class="carrusel carrusel--galeria" aria-label="Recent cuts"><div class="carrusel-pista">
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-01.webp" alt="Curly top with a taper" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-02.webp" alt="Skin fade with a full beard" loading="lazy" width="720" height="900"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-03.webp" alt="Skin fade crop" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-04.webp" alt="Slick side part with a skin fade" loading="lazy" width="720" height="960"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-05.webp" alt="High top with a sharp line-up" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-06.webp" alt="Textured quiff with a low fade" loading="lazy" width="720" height="960"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-07.webp" alt="Curly fringe with a fade" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-08.webp" alt="Skin fade with a line-up, client seated with Leandro behind" loading="lazy" width="720" height="960"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-09.webp" alt="Textured mullet" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-10.webp" alt="Side part with beard" loading="lazy" width="720" height="960"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-11.webp" alt="Blond mullet with beard" loading="lazy" width="720" height="1080"></button>
+      <button type="button" class="galeria-item"><img src="assets/fotos/corte-12.webp" alt="Curly top with a mid fade" loading="lazy" width="720" height="960"></button>
+    </div>    </div>
+    <a class="botao botao--linha revelar" href="https://www.instagram.com/lh_barbershop_pro/" target="_blank" rel="noopener"><span class="en">More on Instagram · @lh_barbershop_pro</span><span class="es">Más en Instagram · @lh_barbershop_pro</span></a>
+  </section>
+
   <!-- CIFRAS (datos reales de Fresha y Google) -->
   <section class="cifras" aria-label="LH Barbershop in numbers">
     <div class="cifras-grade">
       <div><strong>13+</strong><span class="en">years behind the chair</span><span class="es">años detrás del sillón</span></div>
-      <div><strong>5.0</strong><span class="en">on Fresha · 265 reviews</span><span class="es">en Fresha · 265 reseñas</span></div>
+      <div><strong data-contar="265">265</strong><span class="en">reviews on Fresha · 5.0 ★</span><span class="es">reseñas en Fresha · 5.0 ★</span></div>
       <div><strong data-contar="2156">2,156</strong><span class="en">appointments done</span><span class="es">turnos realizados</span></div>
       <div><strong data-contar="617">617</strong><span class="en">clients served</span><span class="es">clientes atendidos</span></div>
     </div>
   </section>
 
-  <!-- 01 EL BARBERO -->
+  <!-- 02 EL BARBERO -->
   <section id="barbero" class="secao secao--barbero">
     <div class="barbero-grade">
       <div class="painel revelar">
-        <span class="rotulo">01 <em class="etiqueta"><span class="en">The barber</span><span class="es">El barbero</span></em></span>
+        <span class="rotulo">02 <em class="etiqueta"><span class="en">The barber</span><span class="es">El barbero</span></em></span>
         <h2><span class="en">Learned in Cali. Built on this coast.</span><span class="es">Aprendido en Cali. Construido en esta costa.</span></h2>
         <div class="en">
           <p>Leandro Herrera learned the trade in Santiago de Cali without a school. He watched barbers with more experience, took what was worth taking, and corrected himself until the work was his own.</p>
@@ -114,7 +141,7 @@
     </div>
   </section>
 
-  <!-- 02 EL PROCESO: video real -->
+  <!-- 03 EL PROCESO: video real -->
   <section id="proceso" class="secao secao--proceso">
     <img class="arte arte--fundo arte--suave" src="assets/img/processo.webp" alt="" loading="lazy">
     <div class="proceso-grade">
@@ -123,7 +150,7 @@
         <figcaption><span class="en">Real footage · one client, start to finish</span><span class="es">Video real · un cliente, de principio a fin</span></figcaption>
       </figure>
       <div class="painel revelar">
-        <span class="rotulo">02 <em class="etiqueta"><span class="en">The hour</span><span class="es">La hora</span></em></span>
+        <span class="rotulo">03 <em class="etiqueta"><span class="en">The hour</span><span class="es">La hora</span></em></span>
         <h2><span class="en">The process, in order.</span><span class="es">El proceso, en orden.</span></h2>
         <p><span class="en">Nothing is skipped, and the order is not open to negotiation.</span><span class="es">No se saltea nada, y el orden no se negocia.</span></p>
         <ol class="passos">
@@ -141,11 +168,11 @@
     </div>
   </section>
 
-  <!-- 03 PRECIOS: tarjeta con foto real por servicio -->
+  <!-- 04 PRECIOS: tarjeta con foto real por servicio -->
   <section id="precios" class="secao secao--larga">
     <img class="arte arte--fundo arte--suave" src="assets/img/servicos.webp" alt="" loading="lazy">
     <div class="cabecera revelar">
-      <span class="rotulo">03 <em class="etiqueta"><span class="en">What it costs</span><span class="es">Lo que cuesta</span></em></span>
+      <span class="rotulo">04 <em class="etiqueta"><span class="en">What it costs</span><span class="es">Lo que cuesta</span></em></span>
       <h2><span class="en">Cuts, beards, and the detail.</span><span class="es">Cortes, barbas y el detalle.</span></h2>
     </div>
     <div class="carrusel carrusel--servicios" aria-label="Services"><div class="carrusel-pista">
@@ -186,30 +213,6 @@
         <a href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener" class="botao botao--linha"><span class="en">See times on Fresha</span><span class="es">Ver horarios en Fresha</span></a>
       </article>
     </div>
-  </section>
-
-  <!-- 04 GALERÍA de cortes reales -->
-  <section id="trabajo" class="secao secao--larga">
-    <div class="cabecera revelar">
-      <span class="rotulo">04 <em class="etiqueta"><span class="en">The work</span><span class="es">El trabajo</span></em></span>
-      <h2><span class="en">Clients, in the chair.</span><span class="es">Clientes, en el sillón.</span></h2>
-      <p><span class="en">Recent cuts from the studio. Screenshot the one you want and send it to Leandro on Instagram.</span><span class="es">Cortes recientes del estudio. Sacale captura al que quieras y mandáselo a Leandro por Instagram.</span></p>
-    </div>
-    <div class="carrusel carrusel--galeria" aria-label="Recent cuts"><div class="carrusel-pista">
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-01.webp" alt="Curly top with a taper" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-02.webp" alt="Skin fade with a full beard" loading="lazy" width="720" height="900"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-03.webp" alt="Skin fade crop" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-04.webp" alt="Slick side part with a skin fade" loading="lazy" width="720" height="960"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-05.webp" alt="High top with a sharp line-up" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-06.webp" alt="Textured quiff with a low fade" loading="lazy" width="720" height="960"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-07.webp" alt="Curly fringe with a fade" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-08.webp" alt="Skin fade with a line-up, client seated with Leandro behind" loading="lazy" width="720" height="960"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-09.webp" alt="Textured mullet" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-10.webp" alt="Side part with beard" loading="lazy" width="720" height="960"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-11.webp" alt="Blond mullet with beard" loading="lazy" width="720" height="1080"></button>
-      <button type="button" class="galeria-item"><img src="assets/fotos/corte-12.webp" alt="Curly top with a mid fade" loading="lazy" width="720" height="960"></button>
-    </div>    </div>
-    <a class="botao botao--linha revelar" href="https://www.instagram.com/lh_barbershop_pro/" target="_blank" rel="noopener"><span class="en">More on Instagram · @lh_barbershop_pro</span><span class="es">Más en Instagram · @lh_barbershop_pro</span></a>
   </section>
 
   <!-- 05 EL ESTUDIO -->
@@ -273,9 +276,9 @@
   <img src="assets/logo-completo.png" alt="LH Leandro Herrera" class="rodape-logo" width="577" height="506" loading="lazy">
   <p class="rodape-lema"><span class="en">One chair. One client. One hour.</span><span class="es">Un sillón. Un cliente. Una hora.</span></p>
   <nav class="rodape-links" aria-label="Footer">
-    <a href="#barbero"><span class="en">The barber</span><span class="es">El barbero</span></a>
-    <a href="#precios"><span class="en">Prices</span><span class="es">Precios</span></a>
     <a href="#trabajo"><span class="en">Work</span><span class="es">Trabajos</span></a>
+    <a href="#barbero"><span class="en">The barber</span><span class="es">El barbero</span></a>
+    <a href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener"><span class="en">Prices</span><span class="es">Precios</span></a>
     <a href="https://www.instagram.com/lh_barbershop_pro/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh" target="_blank" rel="noopener">Fresha</a>
     <a href="card/"><span class="en">Contact card</span><span class="es">Tarjeta de contacto</span></a>
