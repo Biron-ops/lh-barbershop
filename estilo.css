@@ -469,12 +469,12 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .cita-texto { max-width: none; margin: 0; }
 .cita-retrato { margin: 0; position: relative; perspective: 900px; }
 .cita-retrato::before {
-  content: ""; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid var(--acento); border-radius: var(--raio);
+  content: ""; position: absolute; inset: -16px; border: 1px solid var(--acento); border-radius: calc(var(--raio) + 4px);
   animation: marco 8s ease-in-out infinite alternate;
 }
-@keyframes marco { to { inset: 12px -36px -36px 12px; } }
+@keyframes marco { to { inset: -26px; } }
 .cita-retrato-marco {
-  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1080 / 1676;
+  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1080 / 1666;
   box-shadow: 0 50px 90px rgb(0 0 0 / .55); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease), clip-path 1.8s var(--ease);
 }
 .cita-retrato-marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -525,3 +525,5 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 
 /* ── v4 (2026-11-14) ───────────────────────────────────────────────────── */
 .cine .momento--centro { bottom: max(19vh, 130px); }
+/* Video de la cita: entra entero en pantalla y queda centrado en su columna */
+@media (min-width: 861px) { .cita-retrato { width: min(100%, calc((100svh - 190px) * 1080 / 1666)); justify-self: center; } }
