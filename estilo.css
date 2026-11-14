@@ -307,7 +307,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   transform: translate(-50%, -46%);
 }
 .cine .momento--marca.ativo { transform: translate(-50%, -50%); }
-.logo-grande { height: clamp(140px, 26vh, 240px); width: auto; margin: 0 auto 22px; opacity: .62; filter: drop-shadow(0 12px 40px rgb(0 0 0 / .55)); }
+.logo-grande { height: clamp(140px, 26vh, 240px); width: auto; margin: 0 auto 22px; opacity: .4; filter: drop-shadow(0 12px 40px rgb(0 0 0 / .55)); }
 .marca-nome { font-family: var(--fonte-assinatura); font-weight: 400; text-transform: uppercase; letter-spacing: .34em; padding-left: .34em; font-size: clamp(18px, 2.2vw, 30px); color: var(--texto); margin: 0 0 22px; }
 .lead--centro { justify-content: center; }
 .lead--centro::before { content: ""; flex: 1; max-width: 120px; height: 1px; background: linear-gradient(to left, rgb(250 248 241 / .3), rgb(250 248 241 / .9)); }
@@ -407,7 +407,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 
 /* Pie con el logo completo */
 .rodape { padding: 12vh var(--gutter) 110px; text-align: center; border-top: 1px solid var(--linha); display: grid; justify-items: center; gap: 22px; }
-.rodape-logo { width: clamp(180px, 20vw, 260px); height: auto; }
+.rodape-logo { width: clamp(180px, 20vw, 260px); height: auto; opacity: .4; }
 .rodape-lema { font-family: var(--fonte-assinatura); font-size: clamp(20px, 2vw, 28px); color: var(--texto); margin: 0; }
 .rodape-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .rodape-links a { text-decoration: none; opacity: .8; }
@@ -474,10 +474,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 @keyframes marco { to { inset: 12px -36px -36px 12px; } }
 .cita-retrato-marco {
-  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1125 / 1382;
+  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1080 / 1676;
   box-shadow: 0 50px 90px rgb(0 0 0 / .55); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease), clip-path 1.8s var(--ease);
 }
-.cita-retrato-marco video { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) contrast(1.04); }
+.cita-retrato-marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
 @keyframes respira { from { transform: scale(1); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
 .cita-retrato-marco::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
