@@ -264,6 +264,11 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .visita a { text-underline-offset: 4px; }
 .acciones { display: flex; flex-wrap: wrap; gap: 14px; }
 @media (max-width: 640px) { .visita { grid-template-columns: 1fr; } .acciones .botao { flex: 1 1 100%; } .datos { grid-template-columns: 1fr 1fr; } }
+/* Visita: Fresha arriba a todo lo ancho, las tres redes en una fila */
+#visita .acciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#visita .acciones .botao { justify-content: center; text-align: center; }
+#visita .acciones .botao:first-child { grid-column: 1 / -1; }
+@media (max-width: 640px) { #visita .acciones { grid-template-columns: 1fr; } }
 
 /* ── Botones: Bebas Neue, solo para la llamada a la acción ──────────────── */
 .botao {
