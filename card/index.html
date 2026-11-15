@@ -52,6 +52,12 @@
     .qr #codigo { display: grid; place-items: center; margin: 0 auto 14px; }
     .qr p { margin: 0 0 14px; font: 400 26px/1 var(--fonte-etiqueta); }
     .qr button { font: 400 18px/1 var(--fonte-botao); letter-spacing: .08em; padding: 10px 22px; border: 1px solid var(--fundo); background: transparent; border-radius: var(--raio); }
+    .t-qrweb { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding: 16px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--painel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .t-qrweb-codigo { width: 128px; height: 128px; padding: 8px; background: #FAF8F1; border-radius: 3px; }
+    .t-qrweb-codigo canvas, .t-qrweb-codigo img { display: block; width: 100% !important; height: 100% !important; }
+    .t-qrweb-titulo { margin: 0 0 6px; font: 400 22px/1.05 var(--fonte-titulo); text-transform: uppercase; color: var(--texto); }
+    .t-qrweb-url { margin: 0 0 12px; font-size: 12px; color: var(--texto-suave); word-break: break-all; }
+    .t-qrweb-bajar { font: 400 16px/1 var(--fonte-botao); letter-spacing: .08em; color: var(--texto); text-decoration: none; border-bottom: 1px solid var(--texto-suave); padding-bottom: 3px; }
     .aviso { position: fixed; left: 50%; bottom: 24px; translate: -50% 20px; opacity: 0; padding: 10px 18px; border-radius: 99px; background: var(--texto); color: var(--fundo); font-size: 14px; font-weight: 700; transition: .4s var(--ease); pointer-events: none; z-index: 100; }
     .aviso.ver { opacity: 1; translate: -50% 0; }
   </style>
@@ -88,6 +94,15 @@
     <button type="button" class="t-chip" data-compartir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span class="en">Share</span><span class="es">Compartir</span></button>
     <button type="button" class="t-chip" data-qr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/></svg><span class="en">QR code</span><span class="es">Código QR</span></button>  </div>
 
+  <section class="t-qrweb" aria-label="QR code to the website">
+    <div class="t-qrweb-codigo" id="qr-web"></div>
+    <div class="t-qrweb-texto">
+      <p class="t-qrweb-titulo"><span class="en">Scan to visit the website</span><span class="es">Escaneá para ver la web</span></p>
+      <p class="t-qrweb-url" data-url-web></p>
+      <a class="t-qrweb-bajar" href="#" download="lh-barbershop-qr-web.png" data-bajar-qr><span class="en">Download QR</span><span class="es">Descargar QR</span></a>
+    </div>
+  </section>
+
   <h2 class="t-titulo"><span class="en">What they say</span><span class="es">Lo que dicen</span></h2>
   <div class="t-resenas carrusel" aria-label="Client reviews"><div class="carrusel-pista">
     <figure class="resena"><blockquote>“Leandro is a great barber, takes his time and is committed to doing a great job, quality over quantity.”</blockquote><figcaption>Elliot W.</figcaption></figure>
@@ -110,7 +125,7 @@
     <img src="../assets/fotos/corte-12.webp" alt="Curly top with a mid fade" loading="lazy">
   </div>
 
-  <p class="t-pie">105 Seaview Road, Paraparaumu Beach 5032<br><span class="en">By appointment only</span><span class="es">Solo con cita</span></p>
+  <p class="t-pie">105 Seaview Road, Paraparaumu Beach 5032<br><span class="en">By appointment only</span><span class="es">Solo con cita</span><br><a href="../privacidad/"><span class="en">Privacy policy</span><span class="es">Política de privacidad</span></a></p>
 </main>
 
 <dialog class="qr" aria-label="QR code">
@@ -145,7 +160,23 @@
     qr.showModal();
   });
   qr.addEventListener("click", (e) => { if (e.target === qr || e.target.closest("[data-cerrar]")) qr.close(); });
+
+  /* QR fijo a la web: usa la dirección donde esté publicada (sirve igual con el dominio propio) */
+  const web = new URL("../", location.href).href;
+  document.querySelector("[data-url-web]").textContent = web.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const cajaWeb = document.getElementById("qr-web"), bajar = document.querySelector("[data-bajar-qr]");
+  if (window.QRCode) {
+    new QRCode(cajaWeb, { text: web, width: 512, height: 512, colorDark: "#1D1712", colorLight: "#FAF8F1", correctLevel: QRCode.CorrectLevel.M });
+    const lienzo = cajaWeb.querySelector("canvas");
+    if (lienzo) {
+      const m = 64, png = document.createElement("canvas");                 // margen blanco para que se escanee impreso
+      png.width = png.height = lienzo.width + m * 2;
+      const c = png.getContext("2d"); c.fillStyle = "#FAF8F1"; c.fillRect(0, 0, png.width, png.height); c.drawImage(lienzo, m, m);
+      bajar.href = png.toDataURL("image/png");
+    } else bajar.hidden = true;
+  } else { document.querySelector(".t-qrweb").hidden = true; }
 })();
 </script>
+<script src="../assets/carrusel.js"></script>
 </body>
 </html>

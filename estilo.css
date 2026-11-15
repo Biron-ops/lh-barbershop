@@ -532,3 +532,29 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .cine .momento--centro { bottom: max(19vh, 130px); }
 /* Video de la cita: entra entero en pantalla y queda centrado en su columna */
 @media (min-width: 861px) { .cita-retrato { width: min(100%, calc((100svh - 190px) * 1080 / 1666)); justify-self: center; } }
+
+/* ── v6 (2026-11-15) ───────────────────────────────────────────────────── */
+/* 02 El barbero y la cita: fondo crudo/marfil con tinta Coffee Bean */
+.secao--barbero, .cita {
+  --texto: #1D1712;
+  --texto-suave: #5C5045;
+  --linha: rgb(29 23 18 / .16);
+  --acento: #8C6A0E;            /* bronce: el dorado legible sobre crudo */
+  color: var(--texto);
+  background: #EFE8DA;
+}
+.secao--barbero .painel { background: transparent; border: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.secao--barbero .foto--principal { box-shadow: 0 40px 80px rgb(29 23 18 / .28); }
+.cita { background: radial-gradient(55% 75% at 28% 55%, #F7F2E8, #EFE8DA 70%); border-top: 1px solid rgb(29 23 18 / .08); }
+.cita .lead::after { background: linear-gradient(to right, rgb(29 23 18 / .2), rgb(29 23 18 / .7)); }
+
+/* Video de la misión: marco fino como el del video 03, pegado al video */
+.cita-retrato::before { content: none; }
+.cita-retrato-marco { border: 1px solid #473F38; box-shadow: 0 40px 80px rgb(29 23 18 / .35); }
+
+/* Carruseles arrastrables (assets/carrusel.js mueve la pista en vez de la animación CSS) */
+.carrusel.arrastrable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.carrusel.arrastrable .carrusel-pista { animation: none !important; will-change: transform; }
+.carrusel.arrastrando { cursor: grabbing; }
+.carrusel.arrastrable img { -webkit-user-drag: none; pointer-events: none; }
+.secao--barbero h2 { background: linear-gradient(to bottom, var(--texto) 0 45%, rgb(29 23 18 / .72) 100%); -webkit-background-clip: text; background-clip: text; }
