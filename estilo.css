@@ -74,7 +74,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 .topo.rolou { background: rgb(29 23 18 / .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); }
 .marca { text-decoration: none; display: flex; align-items: center; gap: 12px; }
-.marca-logo { height: 44px; width: auto; }
+.marca-logo { height: 44px; width: auto; opacity: .4; }
 .marca-texto { font-family: var(--fonte-assinatura); font-weight: 400; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; }
 .menu { display: flex; gap: 26px; align-items: center; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
 .menu a { text-decoration: none; opacity: .78; transition: opacity .3s; }
