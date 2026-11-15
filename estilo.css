@@ -534,8 +534,8 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 @media (min-width: 861px) { .cita-retrato { width: min(100%, calc((100svh - 190px) * 1080 / 1666)); justify-self: center; } }
 
 /* ── v6 (2026-11-15) ───────────────────────────────────────────────────── */
-/* 02 El barbero y la cita: fondo crudo/marfil con tinta Coffee Bean */
-.secao--barbero, .cita {
+/* 02 El barbero y 03 El proceso: fondo crudo/marfil con tinta Coffee Bean (la cita queda oscura en el medio) */
+.secao--barbero, .secao--proceso {
   --texto: #1D1712;
   --texto-suave: #5C5045;
   --linha: rgb(29 23 18 / .16);
@@ -543,18 +543,19 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   color: var(--texto);
   background: #EFE8DA;
 }
-.secao--barbero .painel { background: transparent; border: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.secao--barbero .painel, .secao--proceso .painel { background: transparent; border: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .secao--barbero .foto--principal { box-shadow: 0 40px 80px rgb(29 23 18 / .28); }
-.cita { background: radial-gradient(55% 75% at 28% 55%, #F7F2E8, #EFE8DA 70%); border-top: 1px solid rgb(29 23 18 / .08); }
-.cita .lead::after { background: linear-gradient(to right, rgb(29 23 18 / .2), rgb(29 23 18 / .7)); }
+.secao--proceso .arte { display: none; }   /* el arte oscuro de herramientas no va sobre crudo */
+.secao--proceso .video-marco video { border-color: #473F38; box-shadow: 0 40px 80px rgb(29 23 18 / .3); }
 
 /* Video de la misión: marco fino como el del video 03, pegado al video */
 .cita-retrato::before { content: none; }
-.cita-retrato-marco { border: 1px solid #473F38; box-shadow: 0 40px 80px rgb(29 23 18 / .35); }
+.cita-retrato-marco { border: 1px solid #473F38; box-shadow: 0 50px 90px rgb(0 0 0 / .55); }
 
 /* Carruseles arrastrables (assets/carrusel.js mueve la pista en vez de la animación CSS) */
 .carrusel.arrastrable { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .carrusel.arrastrable .carrusel-pista { animation: none !important; will-change: transform; }
 .carrusel.arrastrando { cursor: grabbing; }
 .carrusel.arrastrable img { -webkit-user-drag: none; pointer-events: none; }
-.secao--barbero h2 { background: linear-gradient(to bottom, var(--texto) 0 45%, rgb(29 23 18 / .72) 100%); -webkit-background-clip: text; background-clip: text; }
+.secao--barbero h2, .secao--proceso h2 { background: linear-gradient(to bottom, var(--texto) 0 45%, rgb(29 23 18 / .72) 100%); -webkit-background-clip: text; background-clip: text; }
+.arte--suave { opacity: .55; }
