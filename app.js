@@ -184,7 +184,7 @@
   const visor = document.querySelector(".visor");
   if (visor && visor.showModal) {
     const vimg = visor.querySelector("img");
-    document.querySelectorAll(".galeria-item").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".galeria-item, .carrusel--servicios .servicio").forEach((b) => b.addEventListener("click", () => {
       const i = b.querySelector("img"); vimg.src = i.src; vimg.alt = i.alt; visor.showModal();
     }));
     visor.addEventListener("click", (e) => { if (e.target !== vimg) visor.close(); });
