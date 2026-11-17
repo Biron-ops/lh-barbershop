@@ -202,3 +202,15 @@
   poner(guardado ? guardado === "es" : /^es\b/i.test(navigator.language || ""));
   document.querySelectorAll(".idioma").forEach((b) => b.addEventListener("click", () => poner(!raiz.classList.contains("es"))));
 })();
+/* Precios: cada fila abre Fresha (con el servicio elegido si tiene código) */
+(() => {
+  const base = (window.SITE && window.SITE.reservas) || "https://www.fresha.com/es/a/lh-barbershop-paraparaumu-105-seaview-road-zojd6bjh/booking?offerItemId=s:16635213";
+  document.querySelectorAll(".menu-precios li").forEach((li) => {
+    const url = li.dataset.fresha ? base.replace(/offerItemId=[^&]*/, "offerItemId=" + li.dataset.fresha) : base;
+    li.setAttribute("role", "link");
+    li.tabIndex = 0;
+    const abrir = () => window.open(url, "_blank", "noopener");
+    li.addEventListener("click", abrir);
+    li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+  });
+})();
