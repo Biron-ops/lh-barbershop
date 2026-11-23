@@ -340,7 +340,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .foto--principal { aspect-ratio: 3 / 4; }
 .foto--chica { position: absolute; width: 40%; aspect-ratio: 3 / 4; left: -18%; bottom: -10%; border: 6px solid var(--fundo); box-shadow: 0 30px 60px rgb(0 0 0 / .5); }
 .ruta { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--linha); font-family: var(--fonte-titulo); text-transform: uppercase; font-size: 18px; letter-spacing: .06em; color: var(--texto); }
-.ruta span { color: var(--acento); padding: 0 .4em; }
+.ruta span:not(.en):not(.es) { color: var(--acento); padding: 0 .4em; }
 
 /* Cita con Leandro en el sillón */
 .cita {

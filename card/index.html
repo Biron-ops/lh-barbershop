@@ -140,7 +140,8 @@
 <script>
 (() => {
   const raiz = document.documentElement;
-  const poner = (es) => { raiz.classList.toggle("es", es); raiz.lang = es ? "es" : "en"; try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {} };
+  const poner = (es) => { raiz.classList.toggle("es", es); raiz.lang = es ? "es" : "en"; try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {}
+    document.querySelectorAll('a[href*="fresha.com/"]').forEach((a) => { a.href = es ? a.href.replace(/fresha\.com\/(?:es\/)?a\//, "fresha.com/es/a/") : a.href.replace("fresha.com/es/a/", "fresha.com/a/"); }); };
   let g = null; try { g = localStorage.getItem("lh-idioma"); } catch (e) {}
   poner(g ? g === "es" : /^es\b/i.test(navigator.language || ""));
   document.querySelector(".idioma").addEventListener("click", () => poner(!raiz.classList.contains("es")));

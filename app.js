@@ -1,3 +1,7 @@
+/* Link de Fresha según el idioma de la página */
+window.lhFresha = (u) => document.documentElement.classList.contains("es")
+  ? u.replace(/fresha\.com\/(?:es\/)?a\//, "fresha.com/es/a/")
+  : u.replace("fresha.com/es/a/", "fresha.com/a/");
 (() => {
   const S = window.SITE || {};
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -196,6 +200,8 @@
     raiz.classList.toggle("es", es);
     raiz.lang = es ? "es" : "en";
     try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {}
+    // Fresha en el idioma elegido: /es/a/… en español, /a/… (inglés) en English
+    document.querySelectorAll('a[href*="fresha.com/"]').forEach((a) => { a.href = window.lhFresha(a.href); });
   };
   let guardado = null;
   try { guardado = localStorage.getItem("lh-idioma"); } catch (e) {}
@@ -209,7 +215,7 @@
     const url = li.dataset.fresha ? base.replace(/offerItemId=[^&]*/, "offerItemId=" + li.dataset.fresha) : base;
     li.setAttribute("role", "link");
     li.tabIndex = 0;
-    const abrir = () => window.open(url, "_blank", "noopener");
+    const abrir = () => window.open(window.lhFresha(url), "_blank", "noopener");
     li.addEventListener("click", abrir);
     li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   });
