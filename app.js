@@ -30,10 +30,22 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
     };
 
     // Carrega em passadas (1 a cada 8, depois 1 a cada 4…) para cobrir o filme inteiro cedo
-    carregar(0);
-    let k = 1;
-    const lote = () => { for (let n = 0; n < 8 && k < total; n++) carregar(k++); if (k < total) setTimeout(lote, 30); };
-    lote();
+    // Orden: 1 de cada 8, luego 1 de cada 4, 2, 1 → el filme se ve completo enseguida.
+    // Máximo 6 descargas a la vez para no ahogar la conexión (fotos y videos también cargan).
+    const orden = [];
+    for (const paso of [8, 4, 2, 1]) for (let i = 0; i < total; i += paso) if (!orden.includes(i)) orden.push(i);
+    let k = 0, enCurso = 0;
+    const siguiente = () => {
+      while (enCurso < 6 && k < orden.length) {
+        const img = carregar(orden[k++]);
+        if (img.complete) continue;
+        enCurso++;
+        const fin = () => { enCurso--; siguiente(); };
+        img.addEventListener("load", fin, { once: true });
+        img.addEventListener("error", fin, { once: true });
+      }
+    };
+    siguiente();
 
     const pronto = (i) => quadros[i] && quadros[i].complete && quadros[i].naturalWidth;
     const maisProximo = (i) => {
@@ -182,6 +194,10 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { video.preload = "auto"; video.play().catch(() => {}); } else video.pause();
     }, { threshold: 0.25 }).observe(video);
+    // Empieza a bajar el video un poco antes de llegar, para que ya esté listo
+    new IntersectionObserver(([e], o) => {
+      if (e.isIntersecting) { video.preload = "auto"; o.disconnect(); }
+    }, { rootMargin: "800px 0px" }).observe(video);
   });
 
   /* ── Visor de fotos de la galería ─────────────────────────────────────── */
