@@ -25,7 +25,7 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
       const img = new Image();
       img.decoding = "async";
       img.src = src(i);
-      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(atual, true); };
       return (quadros[i] = img);
     };
 
@@ -61,20 +61,37 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
       desenhado = -1;
-      desenhar(Math.round(atual), true);
+      desenhar(atual, true);
     };
 
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j];
+    const pintar = (img, alfa) => {
       const cw = canvas.width, ch = canvas.height;
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high"; // sin esto el celular achica en calidad baja y titilan píxeles
+      ctx.imageSmoothingQuality = "high"; // sin esto el navegador achica en calidad baja y titilan píxeles
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.globalAlpha = alfa;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      desenhado = j;
+      ctx.globalAlpha = 1;
+    };
+
+    // i puede ser decimal: entre dos cuadros hace un fundido, así el movimiento es fluido
+    // (20 cuadros/s en pantallas de 60 Hz se veían a saltos y el dorado parpadeaba)
+    let mezclaPrevia = -1;
+    function desenhar(i, forcar) {
+      const a = Math.floor(i), f = i - a, b = Math.min(a + 1, total - 1);
+      if (pronto(a) && pronto(b)) {
+        const clave = a + Math.round(f * 32) / 32;
+        if (clave === mezclaPrevia && !forcar) return;
+        pintar(quadros[a], 1);
+        if (f > 0.02 && b !== a) pintar(quadros[b], f);
+        mezclaPrevia = clave; desenhado = a;
+        return;
+      }
+      const j = maisProximo(Math.round(i));
+      if (j < 0 || (j === desenhado && !forcar)) return;
+      pintar(quadros[j], 1);
+      desenhado = j; mezclaPrevia = -1;
     }
 
     const atualizarMomentos = (p) => {
@@ -97,7 +114,7 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
       }
       const t = agora - t0;
       atual = Math.min(1, Math.max(0, (t - ESPERA) / FILME)) * (total - 1);
-      desenhar(Math.round(atual));
+      desenhar(atual);
       atualizarMomentos(Math.min(1, t / DURACION));
       if (t < DURACION) requestAnimationFrame(quadro);
       else cine.classList.add("fin");
