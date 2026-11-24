@@ -69,6 +69,8 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
       if (j < 0 || (j === desenhado && !forcar)) return;
       const img = quadros[j];
       const cw = canvas.width, ch = canvas.height;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high"; // sin esto el celular achica en calidad baja y titilan píxeles
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -88,7 +90,9 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
     let t0 = null;
     const quadro = (agora) => {
       if (t0 === null) {
-        if (!pronto(0) || (!pronto(40) && performance.now() < 4000)) { requestAnimationFrame(quadro); return; }
+        // Arranca cuando está la primera pasada completa (1 de cada 8 cuadros), o a los 5 s como máximo
+        const primeraPasada = () => { for (let i = 0; i < total; i += 8) if (!pronto(i)) return false; return true; };
+        if (!pronto(0) || (!primeraPasada() && performance.now() < 5000)) { requestAnimationFrame(quadro); return; }
         t0 = agora;
       }
       const t = agora - t0;
