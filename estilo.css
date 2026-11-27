@@ -362,7 +362,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 /* 02 Proceso con video real */
 .proceso-grade { width: 100%; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 600px); justify-content: center; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .video-marco { margin: 0; }
-.video-marco video { display: block; width: 100%; aspect-ratio: 464 / 768; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--linha); background: #000; box-shadow: 0 40px 80px rgb(0 0 0 / .45); }
+.video-marco video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--linha); background: #000; box-shadow: 0 40px 80px rgb(0 0 0 / .45); }
 .video-marco figcaption { margin-top: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); text-align: center; }
 
 /* Cabeceras de sección */
@@ -481,7 +481,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 @keyframes marco { to { inset: -26px; } }
 .cita-retrato-marco {
-  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 9 / 16;
+  position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1080 / 1666;
   box-shadow: 0 50px 90px rgb(0 0 0 / .55); transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease), clip-path 1.8s var(--ease);
 }
 .cita-retrato-marco video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -534,7 +534,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 /* ── v4 (2026-11-14) ───────────────────────────────────────────────────── */
 .cine .momento--centro { bottom: max(19vh, 130px); }
 /* Video de la cita: entra entero en pantalla y queda centrado en su columna */
-@media (min-width: 861px) { .cita-retrato { width: min(100%, calc((100svh - 190px) * 9 / 16)); justify-self: center; } }
+@media (min-width: 861px) { .cita-retrato { width: min(100%, calc((100svh - 190px) * 1080 / 1666)); justify-self: center; } }
 
 /* ── v6 (2026-11-15) ───────────────────────────────────────────────────── */
 /* 02 El barbero y 03 El proceso: fondo crudo/marfil con tinta Coffee Bean (la cita queda oscura en el medio) */
@@ -574,11 +574,13 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 #precios .arte--fundo { opacity: .75; mix-blend-mode: normal; object-position: 8% 50%;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent); }
+#precios .arte--fundo { transform: none !important; }   /* sin parallax: el scale(1.08) la ablandaba y en celu la empujaba al borde */
 #precios .cartoes--precios .painel { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(29 23 18 / .82); }
 @media (max-width: 760px) {
-  /* en celu la sección es muy alta: la imagen va entera (16:9) al pie, sin agrandarla */
-  #precios .arte--fundo { top: auto; bottom: 0; height: auto; aspect-ratio: 16 / 9; object-position: center; opacity: .8;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 85%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 85%, transparent); }
+  /* en celu la sección es muy alta: la imagen va en una franja propia, pegada a las tarjetas
+     (360px de alto = la foto se achica, nunca se agranda → nítida), encuadrada en brocha, cuenco y tijeras */
+  #precios { padding-bottom: 310px; }
+  #precios .arte--fundo { top: auto; bottom: 8px; height: 380px; aspect-ratio: auto; object-position: 6% 60%; opacity: .9;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 82%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 82%, transparent); }
 }
-@media (max-width: 760px) { #precios { padding-bottom: 50vw; } }
