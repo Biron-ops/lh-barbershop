@@ -236,13 +236,13 @@ window.lhFresha = (u) => document.documentElement.classList.contains("es")
   const poner = (es) => {
     raiz.classList.toggle("es", es);
     raiz.lang = es ? "es" : "en";
-    try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {}
+    try { sessionStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {}
     // Fresha en el idioma elegido: /es/a/… en español, /a/… (inglés) en English
     document.querySelectorAll('a[href*="fresha.com/"]').forEach((a) => { a.href = window.lhFresha(a.href); });
   };
   let guardado = null;
-  try { guardado = localStorage.getItem("lh-idioma"); } catch (e) {}
-  poner(guardado ? guardado === "es" : /^es\b/i.test(navigator.language || ""));
+  try { guardado = sessionStorage.getItem("lh-idioma"); } catch (e) {}
+  poner(guardado ? guardado === "es" : false);
   document.querySelectorAll(".idioma").forEach((b) => b.addEventListener("click", () => poner(!raiz.classList.contains("es"))));
 })();
 /* Precios: cada fila abre Fresha (con el servicio elegido si tiene código) */

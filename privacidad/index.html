@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700&family=Hanken+Grotesk:wght@300;400;700&family=Petemoss&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../estilo.css">
-  <script>try{var l=localStorage.getItem("lh-idioma");if(l?l==="es":/^es\b/i.test(navigator.language||"")){document.documentElement.classList.add("es");document.documentElement.lang="es"}}catch(e){}</script>
+  <script>try{var l=sessionStorage.getItem("lh-idioma");if(l?l==="es":false){document.documentElement.classList.add("es");document.documentElement.lang="es"}}catch(e){}</script>
   <style>
     .legal { width: min(760px, 100%); margin: 0 auto; padding: 28px var(--gutter) 90px; }
     .legal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9vh; }
@@ -126,9 +126,9 @@
 <script>
 (() => {
   const raiz = document.documentElement;
-  const poner = (es) => { raiz.classList.toggle("es", es); raiz.lang = es ? "es" : "en"; try { localStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {} };
-  let g = null; try { g = localStorage.getItem("lh-idioma"); } catch (e) {}
-  poner(g ? g === "es" : /^es\b/i.test(navigator.language || ""));
+  const poner = (es) => { raiz.classList.toggle("es", es); raiz.lang = es ? "es" : "en"; try { sessionStorage.setItem("lh-idioma", es ? "es" : "en"); } catch (e) {} };
+  let g = null; try { g = sessionStorage.getItem("lh-idioma"); } catch (e) {}
+  poner(g ? g === "es" : false);
   document.querySelector(".idioma").addEventListener("click", () => poner(!raiz.classList.contains("es")));
 })();
 </script>
